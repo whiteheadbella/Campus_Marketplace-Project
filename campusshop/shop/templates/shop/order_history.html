@@ -1,0 +1,47 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<h2>Order History</h2>
+{% if orders %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Date</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+        <td>
+          ₱{% with total=0 %}
+            {% for item in order.items.all %}
+              {% with subtotal=item.price|floatformat:2|floatformat:'g' %}
+                {% widthratio item.price item.price 1 as price %}
+                {% widthratio item.quantity item.quantity 1 as qty %}
+                {% widthratio item.price item.quantity 1 as subtotal %}
+                {% with subtotal=item.price|floatformat:2|floatformat:'g' %}
+                {% endwith %}
+              {% endwith %}
+            {% endfor %}
+            {% with total=order.items.all|length %}
+              {{ order.items.all|length }}
+            {% endwith %}
+          {% endwith %}
+        </td>
+        <td>{% if order.is_paid %}Paid{% else %}Pending{% endif %}</td>
+        <td>
+          <a href="{% url 'shop:order_update' order.id %}" class="btn btn-sm btn-warning">Update</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>You have no orders yet.</p>
+{% endif %}
+{% endblock %}

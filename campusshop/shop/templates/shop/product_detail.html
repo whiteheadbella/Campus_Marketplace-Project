@@ -1,0 +1,27 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    {% if product.image %}
+      <img src="{{ product.image.url }}" class="img-fluid" alt="{{ product.name }}" style="max-width: 300px; max-height: 300px; object-fit: contain; margin: 0 auto; display: block;">
+    {% endif %}
+  </div>
+  <div class="col-md-6">
+    <h2>{{ product.name }}</h2>
+    <p>{{ product.description }}</p>
+    <p class="fw-bold fs-4">₱{{ product.price }}</p>
+
+    <form method="post" action="{% url 'shop:add_to_cart' product.id %}">
+      {% csrf_token %}
+      <div class="mb-2">
+        <label for="quantity" class="form-label">Quantity:</label>
+        <input type="number" name="quantity" id="quantity" class="form-control" value="1" min="1" max="{{ product.stock }}">
+      </div>
+      <button type="submit" class="btn btn-success">Add to Cart</button>
+    </form>
+    <a href="{% url 'shop:product_update' product.id %}" class="btn btn-warning mt-2">Edit</a>
+    <a href="{% url 'shop:product_delete' product.id %}" class="btn btn-danger mt-2">Delete</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<h2>Your Cart</h2>
+
+{% if cart_items %}
+<table class="table">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Qty</th>
+      <th>Price</th>
+      <th>Subtotal</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in cart_items %}
+      <tr>
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₱{{ item.product.price }}</td>
+        <td>₱{{ item.subtotal }}</td>
+        <td>
+          <a href="{% url 'shop:remove_from_cart' item.product.id %}" class="btn btn-sm btn-danger">
+            Remove
+          </a>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p class="fw-bold">Total: ₱{{ total }}</p>
+
+<a href="{% url 'shop:checkout' %}" class="btn btn-primary">Checkout</a>
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}

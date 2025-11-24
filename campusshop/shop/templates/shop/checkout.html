@@ -1,0 +1,52 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<h2>Checkout</h2>
+
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Full Name</label>
+    <input type="text" name="full_name" class="form-control" value="{{ user.get_full_name|default:user.username }}" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input type="email" name="email" class="form-control" value="{{ user.email }}" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Phone</label>
+    <input type="text" name="phone" class="form-control">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Address</label>
+    <textarea name="address" rows="3" class="form-control" required></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Payment Method</label>
+    <select name="payment_method" class="form-select">
+      <option value="cod">Cash on Delivery</option>
+      <option value="gcash">GCash</option>
+    </select>
+  </div>
+
+  <h4>Order Summary</h4>
+  <ul class="list-group mb-3">
+    {% for item in cart_items %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ item.product.name }} x {{ item.quantity }}
+        <span>₱{{ item.subtotal }}</span>
+      </li>
+    {% endfor %}
+    <li class="list-group-item d-flex justify-content-between align-items-center fw-bold">
+      Total
+      <span>₱{{ total }}</span>
+    </li>
+  </ul>
+
+  <button type="submit" class="btn btn-success">Place Order</button>
+</form>
+{% endblock %}
